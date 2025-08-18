@@ -1,6 +1,6 @@
-<nav class="navbar navbar-expand-lg bg-6 position-fixed top-0 left-0 w-100 z-3 shadow px-2">
+<nav class="top-0 left-0 px-2 shadow navbar navbar-expand-lg bg-6 position-fixed w-100 z-3">
     <div class="container-fluid mx-lg-2">
-        <a class="navbar-brand my-0 me-3 p-0" href="{{ route('homepage') }}">
+        <a class="p-0 my-0 navbar-brand me-3" href="{{ route('homepage') }}">
             <img src="{{ Storage::url(Route::currentRouteName() == 'homepage' ? 'logo/logo-rettangolare-w.png' : 'logo/logo-rettangolare.png') }}"
                 alt="" class="img-logo">
         </a>
@@ -8,17 +8,17 @@
         {{-- visbili da sm e md fuori da hamburger menu --}}
         {{-- switch dark light mode --}}
         <ul
-            class="navbar-nav list-unstyled d-flex d-lg-none flex-row justify-content-center align-items-center ms-auto me-4">
+            class="flex-row navbar-nav list-unstyled d-flex d-lg-none justify-content-center align-items-center ms-auto me-4">
 
-            <li class="nav-item me-3 my-auto">
+            <li class="my-auto nav-item me-3">
                 <button class="btnlight">
                     <span class="fa-solid fa-lightbulb"></span>
                 </button>
             </li>
 
             {{--  language --}}
-            <li class="nav-item dropdown my-auto ps-2 position-relative">
-                <a class="nav-link dropdown-toggle  py-0" href="#" role="button" data-bs-toggle="dropdown"
+            <li class="my-auto nav-item dropdown ps-2 position-relative">
+                <a class="py-0 nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
                     @if (session('locale'))
                         <img src="{{ asset('vendor/blade-flags/language-' . session('locale') . '.svg') }}"
@@ -28,7 +28,7 @@
                             height="32" class="">
                     @endif
                 </a>
-                <ul class="dropdown-menu bg-2 mt-2 position-absolute top-0 left-0">
+                <ul class="top-0 left-0 mt-2 dropdown-menu bg-2 position-absolute">
                     <li>
                         <span class="dropdown-item @if (session('locale') == 'it' || session('locale') == null) d-none @endif ">
                             <x-_locale lang="it" />
@@ -54,7 +54,7 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 w-100">
+            <ul class="mb-2 navbar-nav me-auto mb-lg-0 w-100">
 
                 {{-- se l'utente è loggato vede questi pulsanti --}}
                 @auth
@@ -121,7 +121,7 @@
                 {{-- search --}}
                 @if (Route::currentRouteName() != 'homepage')
                     <form action="{{ route('article.search') }}" method="GET" role="search"
-                        class="d-flex ms-lg-auto ms-1 me-2 my-2 my-md-2 ms-md-1 me-md-3 my-lg-0 mx-lg-0">
+                        class="my-2 d-flex ms-lg-auto ms-1 me-2 my-md-2 ms-md-1 me-md-3 my-lg-0 mx-lg-0">
                         <div class="input-group d-flex">
                             <input type="search" name="query" class="form-control"
                                 placeholder="{{ __('ui.cerca') }}" aria-label="search" value="{{ $query }}">
@@ -144,7 +144,7 @@
                 {{--  language --}}
                 <li
                     class="nav-item dropdown d-none d-lg-block  {{ Route::currentRouteName() == 'homepage' ? 'ms-1' : '' }} my-auto ps-2">
-                    <a class="nav-link dropdown-toggle  py-0" href="#" role="button" data-bs-toggle="dropdown"
+                    <a class="py-0 nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                         aria-expanded="false">
                         @if (session('locale'))
                             <img src="{{ asset('vendor/blade-flags/language-' . session('locale') . '.svg') }}"
@@ -154,7 +154,7 @@
                                 width="42" height="42" class="">
                         @endif
                     </a>
-                    <ul class="dropdown-menu bg-2 mt-2">
+                    <ul class="mt-2 dropdown-menu bg-2">
                         <li>
                             <span class="dropdown-item @if (session('locale') == 'it' || session('locale') == null) d-none @endif ">
                                 <x-_locale lang="it" />
@@ -189,7 +189,7 @@
 
                     {{-- dropdown pannello utente --}}
                     <div class="dropdown position-relative">
-                        <button class="btn btn-user ms-3 px-2 py-2 fs_nav rounded-4 shadow" type="button"
+                        <button class="px-2 py-2 shadow btn btn-user ms-3 fs_nav rounded-4" type="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="fa-solid fa-user fs-5 ms-1 me-2" id="icon_user"></i>
                             <span class="me-2 dark" id="span_user">
@@ -200,15 +200,15 @@
                                 <li>
                                     <a class="dropdown-item w-100" data-bs-toggle="modal" href="#"
                                         data-bs-target="#no-revisor-nav">
-                                        <i class="fa-solid fa-clipboard-list px-2 fs-6"></i>Dashboard
+                                        <i class="px-2 fa-solid fa-clipboard-list fs-6"></i>Dashboard
                                     </a>
                                 </li>
                             @endif
                             @auth
                                 <li>
-                                    <a class="dropdown-item" data-bs-toggle="offcanvas" href="#offcanvasExample"
-                                        role="button" aria-controls="offcanvasExample">
-                                        <i class="fa-solid fa-hand-holding-heart px-2 fs-6"></i> Wishlist
+                                    <a class="dropdown-item" data-bs-toggle="offcanvas" href="#wishlist" role="button"
+                                        aria-controls="wishlist">
+                                        <i class="px-2 fa-solid fa-hand-holding-heart fs-6"></i> Wishlist
                                     </a>
                                 </li>
                             @endauth
@@ -220,7 +220,7 @@
                                 <form action="{{ route('logout') }}" method="post">
                                     @csrf
                                     <button class="dropdown-item text-danger"><i
-                                            class="text-danger fa-solid fa-arrow-right-from-bracket px-2 fs-6"></i>
+                                            class="px-2 text-danger fa-solid fa-arrow-right-from-bracket fs-6"></i>
                                         Logout</button>
                                 </form>
                             </li>
@@ -239,15 +239,15 @@
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content bg-5 text">
             <div class="modal-header">
-                <h1 class="modal-title fs-5 c-2 w-100 pt-3" id="staticBackdropLabel">
+                <h1 class="pt-3 modal-title fs-5 c-2 w-100" id="staticBackdropLabel">
                     Storico dei prodotti accettati o rifiutati
                 </h1>
-                <button type="button" class="btn-close bg-white" data-bs-dismiss="modal"
+                <button type="button" class="bg-white btn-close" data-bs-dismiss="modal"
                     aria-label="Close"></button>
             </div>
 
 
-            <div class="modal-body overflow-auto modal-storico">
+            <div class="overflow-auto modal-body modal-storico">
                 <table class="table bg-2 w-100 table-striped">
                     <thead>
                         <tr>
@@ -275,13 +275,13 @@
                                     </td>
                                     <td>
                                         @if ($article->is_accepted == 0)
-                                            <span class="text-danger rounded-pill mx-2">Rifiutato</span>
+                                            <span class="mx-2 text-danger rounded-pill">Rifiutato</span>
                                         @elseif ($article->is_accepted == 1)
-                                            <span class="text-success rounded-pill mx-2">Accettato</span>
+                                            <span class="mx-2 text-success rounded-pill">Accettato</span>
                                         @endif
                                     </td>
                                     <td><a target="_blank" href="{{ route('article.show', compact('article')) }}"
-                                            class="btn btn-cus rounded-pill bg-1 text-black mx-2"
+                                            class="mx-2 text-black btn btn-cus rounded-pill bg-1"
                                             id="a-dettaglio">{{ __('ui.dettaglio') }} </a>
                                     </td>
                                     <td>
@@ -305,25 +305,23 @@
 
 {{-- comparsa del pannello wish list --}}
 @auth
-    <div class="offcanvas offcanvas-end bg-2" tabindex="-1" id="offcanvasExample"
-        aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas offcanvas-end bg-2" tabindex="-1" id="wishlist" aria-labelledby="wishlistLabel">
         <div class="offcanvas-header">
-            <h5 class="offcanvas-title text-center w-100 fs-3" id="offcanvasExampleLabel">La mia wishlist</h5>
+            <h5 class="text-center offcanvas-title w-100 fs-3" id="wishlistLabel">La mia wishlist</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
             <div class="container">
                 <div class="row">
                     @foreach (Auth::user()->wishlist as $wish)
-                        <div class="col-6 mb-4">
-                            <div class="card rounded-4 px-2 bg-2-s">
-
-                                <h5 class="text-center mt-2">{{ $wish->title }}</h5>
-                                <hr class="divider mt-0 mb-2">
+                        <div class="mb-4 col-6">
+                            <div class="px-2 card rounded-4 bg-2-s">
+                                <h5 class="mt-2 text-center wishlistTitle">{{ $wish->title }}</h5>
+                                <hr class="mt-0 mb-2 divider">
                                 <img src="{{ $wish->images->isNotEmpty() ? $wish->images->first()->getUrl(600, 600) : 'https://picsum.photos/300' }}"
                                     class="card-img-top rounded-4" alt="...">
                                 <a href="{{ route('article.show', compact('article')) }}"
-                                    class="btn btn-cus rounded-pill bg-1 text-black w-100 my-2"
+                                    class="my-2 text-black btn btn-cus rounded-pill bg-1 w-100"
                                     id="a-dettaglio">{{ __('ui.dettaglio') }}</a>
                             </div>
                         </div>

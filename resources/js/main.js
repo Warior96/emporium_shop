@@ -5,19 +5,19 @@ document.addEventListener('DOMContentLoaded', () => {
   let firstTime = true;
 
   swiper.on('slideChange', () => {
-      const index = swiper.realIndex % texts.length;
+    const index = swiper.realIndex % texts.length;
 
-      if (firstTime) {
-          // Nessuna animazione per il primo testo
-          textDiv.innerHTML = texts[index];
-          firstTime = false;
-      } else {
-          // Aggiunge solo animazione di entrata
-          textDiv.classList.remove('fade-in-right');
-          void textDiv.offsetWidth; // forza reflow per riavviare l’animazione
-          textDiv.innerHTML = texts[index];
-          textDiv.classList.add('fade-in-right');
-      }
+    if (firstTime) {
+      // Nessuna animazione per il primo testo
+      textDiv.innerHTML = texts[index];
+      firstTime = false;
+    } else {
+      // Aggiunge solo animazione di entrata
+      textDiv.classList.remove('fade-in-right');
+      void textDiv.offsetWidth; // forza reflow per riavviare l’animazione
+      textDiv.innerHTML = texts[index];
+      textDiv.classList.add('fade-in-right');
+    }
   });
 });
 
@@ -42,10 +42,11 @@ let observerArticle = new IntersectionObserver((entries) => {
 //INIZIO DEL CODICE PER LA DARK-MODE
 let btnlight = document.querySelectorAll('.btnlight')
 let dashboard_btn = document.querySelector('.dashboard_btn')
-let textElements = document.querySelectorAll('h1:not(footer *):not(.dark), p:not(footer *), h2:not(.typewriter):not(footer *), h3:not(footer *), h4:not(.typewriter-text):not(footer *):not(.card-title):not(.typewriter), h5:not(.typewriter-text2):not(footer *), h6:not(.dark):not(footer *), span:not(.fa-solid):not(.dark), button:not(.btnlight):not(footer *):not(.btn):not(.dashboard_btn), a:not(.nav-link):not(footer *):not(.dropdown-item):not(.dark):not(.page-link');
+let textElements = document.querySelectorAll('h1:not(footer *):not(.dark), p:not(footer *), h2:not(.typewriter):not(footer *), h3:not(footer *), h4:not(.typewriter-text):not(footer *):not(.card-title):not(.typewriter), h5:not(.typewriter-text2):not(.wishlistTitle):not(footer *), h6:not(.dark):not(footer *), span:not(.fa-solid):not(.dark), button:not(.btnlight):not(footer *):not(.btn):not(.dashboard_btn), a:not(.nav-link):not(footer *):not(.dropdown-item):not(.dark):not(.page-link');
 let footer = document.querySelector('footer')
 let containerDetail = document.querySelector('#data-container-detail')
 let nightmodeIcon = document.querySelector('#nightmodeIcon')
+let wishlist = document.querySelector('#wishlist');
 
 // funzione che setta nel localStorage la dark se la trova impostata oppure non la mette se non la trova
 function setDark() {
@@ -77,6 +78,9 @@ function checkDarkMode() {
     textElements.forEach(el => {
       el.style.color = '#F5DEBA';  // Colore chiaro
     })
+    if (wishlist) {
+      wishlist.style.backgroundColor = '#1c1c1c'; // Sfondo scuro per wishlist
+    }
     if (dashboard_btn.classList.contains('dashboard_btn')) {
       dashboard_btn.classList.toggle('c-5');
       dashboard_btn.style.color = '#F5DEBA';  // Colore chiaro
@@ -128,5 +132,8 @@ btnlight.forEach(el => {
         }
       }
     });
+    if (wishlist) {
+      wishlist.style.backgroundColor = document.body.classList.contains('dark-mode') ? '#1c1c1c' : '';
+    }
   })
 });
